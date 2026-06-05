@@ -1,0 +1,31 @@
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+
+def preprocessing():
+
+    # membaca dataset mentah
+    df = pd.read_csv("../student_raw.csv")
+
+    # menangani missing value
+    df.fillna(
+        df.mean(numeric_only=True),
+        inplace=True
+    )
+
+    # encoding data kategorikal
+    le = LabelEncoder()
+
+    for col in df.select_dtypes(include='object'):
+
+        df[col] = le.fit_transform(df[col])
+
+    # simpan hasil preprocessing
+    df.to_csv(
+        "student_clean.csv",
+        index=False
+    )
+
+    print("Preprocessing selesai")
+
+if __name__ == "__main__":
+    preprocessing()
